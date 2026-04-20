@@ -9,6 +9,7 @@ private:
 	KdTexture playerTex;
 
 	// 行列 ・・・ 座標などの情報
+	int test = 0;
 
 public:
 
