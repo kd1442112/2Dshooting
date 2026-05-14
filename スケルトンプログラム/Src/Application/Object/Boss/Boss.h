@@ -1,0 +1,48 @@
+#pragma once
+
+//基本的にヘッダーファイルの中で
+//別のヘッダーファイルをインクルードしてはいけない
+//継承元クラスのヘッダーのみインクルードが必須なので可
+#include "../BaseObject.h"
+
+class GameScene;
+
+class Boss :public BaseObject
+{
+public:
+
+	Boss() {}
+	~Boss() override { Release(); }
+
+	//基底クラスの仮想関数をオーバーライド
+	//override指定子は無くてもオーバーライドはされるが
+	//overrideしているかどうかを判別する目的でつけるべき (可読性の問題もある)
+	void Update()	override;
+	void Draw()		override;
+	void Init()		override;
+
+	//シーン情報をセット
+	void SetOwner(GameScene* _owner) { m_owner = _owner; }
+
+private:
+
+	//Hit時の処理をオーバーライド
+	void OnBulletBossHit() override;
+
+	void Release()  override;
+
+	GameScene* m_owner = nullptr;
+
+	Math::Vector2 m_move = { 0.0f,2.0f };
+
+	//敵の弾発射待機時間管理
+	float shotWait = 0;
+
+	//HP管理用
+	KdTexture m_bossHPTex[3];
+
+	//敵爆発アニメーション用
+	KdTexture m_explosionTex;
+	float m_explosionAnime = 0;
+	bool m_explosionFlg = false;
+};
